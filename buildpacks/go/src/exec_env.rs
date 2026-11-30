@@ -1,5 +1,6 @@
 use libcnb::Env;
 
+// TODO: Replace with libcnb support once available: https://github.com/heroku/libcnb.rs/issues/990
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ExecutionEnvironment {
     Production,
