@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `libcnb` and `libherokubuildpack` to 0.32.2. ([#534](https://github.com/heroku/buildpacks-go/pull/534))
+
 ## [4.1.4] - 2026-11-10
 
 ### Added
