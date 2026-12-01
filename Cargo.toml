@@ -25,8 +25,8 @@ unwrap_used = "warn"
 strip = true
 
 [workspace.dependencies]
-libcnb = { version = "=0.32.0", features = ["trace"] }
-libcnb-test = "=0.32.0"
+libcnb = { version = "=0.32.2", features = ["trace"] }
+libcnb-test = "=0.32.2"
 libherokubuildpack = { version = "=0.32.2", default-features = false, features = [
     "inventory",
     "log",
