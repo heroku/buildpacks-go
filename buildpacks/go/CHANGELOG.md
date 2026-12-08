@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added support for `CNB_EXEC_ENV=test` environment variable to enable test execution mode. When set, the Go distribution and module cache are available at runtime. ([#439](https://github.com/heroku/buildpacks-go/pull/439))
+- Support for go1.26.12.
+- Support for go1.27.5.
 
 ### Changed
 
