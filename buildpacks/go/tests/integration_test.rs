@@ -253,3 +253,25 @@ fn test_cnb_exec_env_test() {
         assert_contains!(test_output, "ok");
     });
 }
+
+#[test]
+#[ignore = "integration test"]
+fn test_cnb_exec_env_test_reuses_production_modules_cache() {
+    let build_config: BuildConfig = IntegrationTestConfig::new("go_test_125").into();
+
+    TestRunner::default().build(build_config, |ctx| {
+        let mut rebuild_config = ctx.config.clone();
+        rebuild_config.env("CNB_EXEC_ENV", "test");
+
+        ctx.rebuild(rebuild_config, |ctx| {
+            assert_contains!(ctx.pack_stdout, "Reusing Go modules cache");
+
+            let gomodcache = ctx.run_shell_command("go env GOMODCACHE").stdout;
+            assert_contains!(gomodcache, "go_deps");
+
+            let test_output = ctx.run_shell_command("go test -tags heroku ./...");
+            assert_contains!(test_output.stdout, "ok");
+            assert_not_contains!(test_output.stderr, "go: downloading");
+        });
+    });
+}
