@@ -65,6 +65,7 @@ pub(crate) fn handle_deps_layer(
         LayerState::Restored { .. } => print::sub_bullet("Reusing Go modules cache"),
     }
 
+    let cache_dir = layer_ref.path().join(CACHE_DIR);
     let mut cache_usage_count = 1.0;
     match layer_ref.state {
         LayerState::Restored {
@@ -72,16 +73,16 @@ pub(crate) fn handle_deps_layer(
         } => cache_usage_count += previous_cache_usage_count,
         LayerState::Empty { .. } => {
             print::sub_bullet("Creating new Go modules cache");
-            let cache_dir = layer_ref.path().join(CACHE_DIR);
             fs::create_dir(&cache_dir).map_err(DepsLayerError::Create)?;
-            layer_ref.write_env(LayerEnv::new().chainable_insert(
-                if launch { Scope::All } else { Scope::Build },
-                libcnb::layer_env::ModificationBehavior::Override,
-                CACHE_ENV,
-                cache_dir,
-            ))?;
         }
     }
+    // A restored layer keeps the env scope of the build that created it.
+    layer_ref.write_env(LayerEnv::new().chainable_insert(
+        if launch { Scope::All } else { Scope::Build },
+        libcnb::layer_env::ModificationBehavior::Override,
+        CACHE_ENV,
+        cache_dir,
+    ))?;
     layer_ref.write_metadata(DepsLayerMetadata { cache_usage_count })?;
     layer_ref.read_env()
 }

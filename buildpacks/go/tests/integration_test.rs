@@ -267,11 +267,11 @@ fn test_cnb_exec_env_test_reuses_production_modules_cache() {
             assert_contains!(ctx.pack_stdout, "Reusing Go modules cache");
 
             let gomodcache = ctx.run_shell_command("go env GOMODCACHE").stdout;
-            assert_not_contains!(gomodcache, "go_deps");
+            assert_contains!(gomodcache, "go_deps");
 
             let test_output = ctx.run_shell_command("go test -tags heroku ./...");
             assert_contains!(test_output.stdout, "ok");
-            assert_contains!(test_output.stderr, "go: downloading");
+            assert_not_contains!(test_output.stderr, "go: downloading");
         });
     });
 }

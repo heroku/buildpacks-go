@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `GOMODCACHE` is now set at runtime when a `CNB_EXEC_ENV=test` build reuses the Go modules cache from a production build. ([#541](https://github.com/heroku/buildpacks-go/pull/541))
+
 ## [4.2.0] - 2026-12-14
 
 ### Added
